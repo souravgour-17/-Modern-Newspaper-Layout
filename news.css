@@ -1,0 +1,114 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+.container-fluid > img {
+    height: 50px;
+    width: 70px;
+}
+
+.item5 > img {
+    height: 550px;
+    width: 500px;
+}
+
+img {
+    height: 500px;
+    width: 300px;
+}
+
+.gridcontainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Default Desktop Layout */
+.item1 {
+    padding: 12px;
+    background-color: aqua;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 1 / span 5;
+}
+
+.item2 {
+    padding: 10px;
+    background-color: aquamarine;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 1 / span 5;
+    grid-row: 2 / span 1;
+}
+
+.item3 {
+    padding: 10px;
+    background-color: wheat;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 1 / span 2;
+    grid-row: 3 / span 1;
+}
+
+.item4 {
+    padding: 10px;
+    background-color: yellow;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 1 / span 2;
+    grid-row: 4 / span 16;
+}
+
+.item5 {
+    padding: 10px;
+    background-color: darkgoldenrod;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 3;
+    grid-row: 3 / span 32;
+}
+
+.item6 {
+    padding: 10px;
+    background-color: tomato;
+    border: 2px solid black;
+    text-align: center;
+    grid-column: 1 / span 2;
+    grid-row: 20 / span 15;
+}
+
+/* 📱 Responsive - Tablets (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+    .gridcontainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .item5 > img {
+        width: 100%;
+        height: auto;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* 📱 Mobile (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    .gridcontainer {
+        grid-template-columns: 1fr; /* single column */
+    }
+
+    .item1, .item2, .item3, .item4, .item5, .item6 {
+        grid-column: 1 / span 1;
+        grid-row: auto;
+    }
+
+    .item5 > img, img {
+        width: 100%;
+        height: auto;
+    }
+}
